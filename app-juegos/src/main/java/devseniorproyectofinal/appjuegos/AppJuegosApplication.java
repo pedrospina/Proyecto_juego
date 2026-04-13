@@ -1,4 +1,4 @@
-package devseniorProyectoFinal.appJuegos;
+package devseniorproyectofinal.appjuegos;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
