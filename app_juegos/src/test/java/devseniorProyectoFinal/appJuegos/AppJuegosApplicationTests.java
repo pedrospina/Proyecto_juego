@@ -1,4 +1,4 @@
-package devsenior_proyecto_final.app_juegos;
+package devseniorProyectoFinal.appJuegos;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
