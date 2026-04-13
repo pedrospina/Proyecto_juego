@@ -1,4 +1,4 @@
-package devseniorProyectoFinal.appJuegos.Model.Entity;
+package devseniorproyectofinal.appjuegos.model.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
