@@ -21,7 +21,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_user;
+    private Long idUser;
 
     @Column(name = "user")
     private String user;
@@ -30,6 +30,6 @@ public class User {
     private String password;
 
     @Column(name = "")
-    private int id_type_user;
+    private int idTypeUser;
 
 }
