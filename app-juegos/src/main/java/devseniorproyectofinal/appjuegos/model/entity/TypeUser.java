@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import devseniorproyectofinal.appjuegos.model.TypeUserEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -26,6 +27,5 @@ public class TypeUser {
     private Long idTypeUser;
 
     @Column(name="type_user")
-    private String typeUser;    
-
+    private TypeUserEnum typeUser;
 }
