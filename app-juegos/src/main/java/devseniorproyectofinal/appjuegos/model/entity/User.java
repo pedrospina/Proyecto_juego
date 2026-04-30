@@ -28,8 +28,8 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUser;
 
-    @Column(name = "appuser")
-    private String appuser;
+    @Column(name = "user_name")
+    private String username;
 
     @Column(name = "password")
     private String password;

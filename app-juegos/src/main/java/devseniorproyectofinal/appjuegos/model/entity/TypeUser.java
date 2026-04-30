@@ -1,8 +1,12 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import org.antlr.v4.runtime.misc.NotNull;
+
 import devseniorproyectofinal.appjuegos.model.TypeUserEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -26,6 +30,7 @@ public class TypeUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idTypeUser;
 
-    @Column(name="type_user")
-    private TypeUserEnum typeUser;
+    @Enumerated(EnumType.STRING)
+    @Column(name="type_user", nullable = false)
+    private TypeUser typeUser;
 }
