@@ -31,8 +31,4 @@ public class TypeUser {
     @Enumerated(EnumType.STRING)
     @Column(name="type_user", nullable = false)
     private TypeUserEnum typeUser;
-<<<<<<< HEAD
-=======
-    
->>>>>>> 52f1f8ad6dc57b74992cb0b1b404cbd9cd0b62e8
 }
