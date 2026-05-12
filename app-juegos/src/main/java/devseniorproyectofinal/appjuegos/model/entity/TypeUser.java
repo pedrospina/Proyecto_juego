@@ -1,7 +1,5 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
-import org.antlr.v4.runtime.misc.NotNull;
-
 import devseniorproyectofinal.appjuegos.model.TypeUserEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,5 +30,5 @@ public class TypeUser {
 
     @Enumerated(EnumType.STRING)
     @Column(name="type_user", nullable = false)
-    private TypeUser typeUser;
+    private TypeUserEnum typeUser;
 }

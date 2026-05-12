@@ -18,7 +18,7 @@ public class Order {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_user")
-    private User appuser;
+    private User user;
 
     @Column(name = "date")
     private Date dateOrder;
@@ -27,6 +27,6 @@ public class Order {
     private String status;
 
     @Column(name = "total_amount")
-    private Double total_amount;
+    private Double totalAmount;
 
 }
