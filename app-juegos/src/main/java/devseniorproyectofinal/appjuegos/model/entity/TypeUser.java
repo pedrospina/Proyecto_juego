@@ -1,6 +1,6 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
-import devseniorproyectofinal.appjuegos.model.TypeUserEnum;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -21,7 +21,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "typeuser")
+@Table(name = "type_user")
 public class TypeUser {
 
     @Id

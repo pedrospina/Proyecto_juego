@@ -1,6 +1,7 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -16,7 +17,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @Builder
-@Table(name = "product_supplier")
+@Entity
+@Table(name = "supplier")
 public class Supplier {
 
     @Id
