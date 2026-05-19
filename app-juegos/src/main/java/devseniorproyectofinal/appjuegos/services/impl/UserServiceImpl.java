@@ -1,6 +1,6 @@
 package devseniorproyectofinal.appjuegos.services.impl;
 
-import java.util.Optional;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import devseniorproyectofinal.appjuegos.mapper.UserMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
-import devseniorproyectofinal.appjuegos.model.entity.TypeUser;
+import devseniorproyectofinal.appjuegos.model.entity.User;
 import devseniorproyectofinal.appjuegos.repository.TypeUserRepository;
 import devseniorproyectofinal.appjuegos.repository.UserRepository;
 import devseniorproyectofinal.appjuegos.services.UserService;
@@ -40,6 +40,30 @@ public class UserServiceImpl implements UserService{
 
         // Hacemos el mapeo para el DTO response y retornamos
         return userMapper.toResponseDTO(savedUser);
+
+    }
+
+    @Override
+    @Transactional
+    public UserResponseDTO readById(Long id) {
+
+        // Recibimos el user neto
+        var userResponse = userRepository.findById(id).
+            orElseThrow(() -> new RuntimeException("Error en el Id"));
+
+        // Mapeamos y retornamos el response
+        return userMapper.toResponseDTO(userResponse);
+    }
+
+    @Override
+    @Transactional
+    public List<UserResponseDTO> readAll() {
+
+        List<User> listUsers = userRepository.findAll();
+
+        return listUsers.stream()
+            .map(userMapper::toResponseDTO)
+            .toList();
 
     }
     
