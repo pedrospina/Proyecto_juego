@@ -2,6 +2,7 @@ package devseniorproyectofinal.appjuegos.services.impl;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,6 +66,33 @@ public class UserServiceImpl implements UserService{
             .map(userMapper::toResponseDTO)
             .toList();
 
+    }
+
+    @Override
+    @Transactional
+    public UserResponseDTO update(Long id, UserRequestDTO userRequestDTO) {
+        var userToUpdate = userRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Error en el Id"));
+
+        // Actualizamos los campos del usuario
+        userToUpdate.setUsername(userRequestDTO.username());
+        userToUpdate.setPassword(userRequestDTO.password());
+        userToUpdate.setTypeUser(typeUserRepository.findById(userRequestDTO.idTypeUser())
+            .orElseThrow(() -> new RuntimeException("El id es incorrecto")));
+
+        // Guardamos el usuario actualizado
+        var updatedUser = userRepository.save(userToUpdate);
+
+        // Retornamos el usuario actualizado mapeado a DTO response
+        return userMapper.toResponseDTO(updatedUser);
+    }
+
+    @Override
+    public void delete(Long id) {
+        var userToDelete = userRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Error en el Id"));
+
+        userRepository.delete(userToDelete);
     }
     
 }

@@ -11,8 +11,10 @@ import devseniorproyectofinal.appjuegos.model.entity.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
+    // Busqueda por el id del user
     Optional<User> findById(Long id);
 
+    // Busqueda por el email del user
     List<User> findAll();
 
 }

@@ -2,6 +2,8 @@ package devseniorproyectofinal.appjuegos.services;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 
@@ -15,5 +17,9 @@ public interface UserService {
 
     // Metodo de Read All
     List<UserResponseDTO> readAll();
+
+    UserResponseDTO update(Long id, UserRequestDTO userRequestDTO);
+
+    void delete(Long id);
 
 }

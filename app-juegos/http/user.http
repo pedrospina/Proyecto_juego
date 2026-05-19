@@ -1,15 +1,25 @@
 ###
-GET http://localhost:8080/api/users/1
+GET http://localhost:8080/api/users/view/1
 
 ###
-GET http://localhost:8080/api/users
+GET http://localhost:8080/api/users/view/users
+
+# ###
+# POST http://localhost:8080/api/users/register
+# Content-Type: application/json
+
+# {
+#     "username": "JessiLopez",
+#     "password": "JJessilp1877.",
+#     "idTypeUser": 1
+# }
 
 ###
-POST http://localhost:8080/api/users/register
+PUT http://localhost:8080/api/users/update/4
 Content-Type: application/json
 
 {
-    "username": "jessil26",
-    "password": "jessil234.",
+    "username": "JessiLopez",
+    "password": "JJessilp1877.",
     "idTypeUser": 1
 }
