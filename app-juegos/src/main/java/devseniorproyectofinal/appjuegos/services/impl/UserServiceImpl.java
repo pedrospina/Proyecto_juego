@@ -1,0 +1,46 @@
+package devseniorproyectofinal.appjuegos.services.impl;
+
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import devseniorproyectofinal.appjuegos.mapper.UserMapper;
+import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
+import devseniorproyectofinal.appjuegos.model.entity.TypeUser;
+import devseniorproyectofinal.appjuegos.repository.TypeUserRepository;
+import devseniorproyectofinal.appjuegos.repository.UserRepository;
+import devseniorproyectofinal.appjuegos.services.UserService;
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+@Service
+public class UserServiceImpl implements UserService{
+
+    private final UserRepository userRepository;
+    private final TypeUserRepository typeUserRepository;
+    private final UserMapper userMapper;
+
+    @Override
+    @Transactional
+    public UserResponseDTO create(UserRequestDTO userResquest) {
+
+        // Hacemos el mapeo para la cracion de la entidad
+        var userEntity = userMapper.toEntity(userResquest);
+
+        // Asigno directamente el TypeUser
+        userEntity.setTypeUser(typeUserRepository.findById(userResquest.idTypeUser())
+            .orElseThrow(() -> new RuntimeException("El id es incorrecto")));
+
+        // En este punto se puede encriptar la contraseña
+
+        // Creamos el usuario y guardamos el retorno de esta funcion
+        var savedUser = userRepository.save(userEntity);
+
+        // Hacemos el mapeo para el DTO response y retornamos
+        return userMapper.toResponseDTO(savedUser);
+
+    }
+    
+}
