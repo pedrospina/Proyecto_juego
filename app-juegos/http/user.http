@@ -4,22 +4,25 @@ GET http://localhost:8080/api/users/view/1
 ###
 GET http://localhost:8080/api/users/view/users
 
-# ###
-# POST http://localhost:8080/api/users/register
-# Content-Type: application/json
-
-# {
-#     "username": "JessiLopez",
-#     "password": "JJessilp1877.",
-#     "idTypeUser": 1
-# }
-
 ###
-PUT http://localhost:8080/api/users/update/4
+POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "JessiLopez",
-    "password": "JJessilp1877.",
+    "username": "JuanGerrero",
+    "password": "Jjuan5666.",
     "idTypeUser": 1
 }
+
+###
+PUT http://localhost:8080/api/users/update/2
+Content-Type: application/json
+
+{
+    "username": "AlexSuarez",
+    "password": "Alexx1522.",
+    "idTypeUser": 1
+}
+
+###
+DELETE http://localhost:8080/api/users/delete/3
