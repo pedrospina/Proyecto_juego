@@ -11,8 +11,10 @@ import devseniorproyectofinal.appjuegos.model.entity.TypeUser;
 @Repository
 public interface TypeUserRepository extends JpaRepository<TypeUser,Long>{
     
+    // Buscar id de type User por ID
     Optional<TypeUser> findById(Long id);
 
+    // Buscar todos los type users
     List<TypeUser> findAll();
 
 }
