@@ -16,5 +16,5 @@ public record UserRequestDTO(
     Long idTypeUser
 
 ) {
-    
+
 }
