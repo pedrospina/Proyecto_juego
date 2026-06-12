@@ -11,7 +11,7 @@ import devseniorproyectofinal.appjuegos.model.entity.User;
 @Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface UserMapper {
     
-    // Maper para devolver una entidad
+    // Maper para devolver una entidad de un request
     @Mapping(target = "idUser", ignore = true)
     @Mapping(target = "typeUser.idTypeUser", source = "idTypeUser")
 

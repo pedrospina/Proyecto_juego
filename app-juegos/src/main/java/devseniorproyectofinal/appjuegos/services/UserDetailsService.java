@@ -1,9 +1,12 @@
 package devseniorproyectofinal.appjuegos.services;
 
+import devseniorproyectofinal.appjuegos.model.DTOs.request.UserDetailsRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
+
 public interface UserDetailsService {
     
-    // // Metodo de Create
-    // UserResponseDTO create(UserRequestDTO userResquest);
+    // Metodo de Create
+    UserDetailsResponseDTO create(UserDetailsRequestDTO userDetailsResquest);
 
     // // Metodo de Read for Id
     // UserResponseDTO readById(Long id);
