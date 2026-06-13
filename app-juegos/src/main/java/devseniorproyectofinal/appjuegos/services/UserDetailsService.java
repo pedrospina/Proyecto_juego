@@ -8,8 +8,8 @@ public interface UserDetailsService {
     // Metodo de Create
     UserDetailsResponseDTO create(UserDetailsRequestDTO userDetailsResquest);
 
-    // // Metodo de Read for Id
-    // UserResponseDTO readById(Long id);
+    // Metodo de Read for Id
+    UserResponseDTO readById(Long id);
 
     // // Metodo de Read All
     // List<UserResponseDTO> readAll();
