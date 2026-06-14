@@ -13,7 +13,6 @@ public interface UserDetailsMapper {
     
     // Maper para devolver una entidad de un request
     @Mapping(target = "idUser", ignore = true)
-
     UserDetails toEntity(UserDetailsRequestDTO dto);
 
     // Mapea para devolver un response

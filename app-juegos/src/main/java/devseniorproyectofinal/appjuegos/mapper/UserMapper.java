@@ -14,12 +14,10 @@ public interface UserMapper {
     // Maper para devolver una entidad de un request
     @Mapping(target = "idUser", ignore = true)
     @Mapping(target = "typeUser.idTypeUser", source = "idTypeUser")
-
     User toEntity(UserRequestDTO dto);
 
     // Mapea para devolver un response
     @Mapping(target = "typeUser", source = "typeUser.typeUser")
-
     UserResponseDTO toResponseDTO(User user);
 
 }

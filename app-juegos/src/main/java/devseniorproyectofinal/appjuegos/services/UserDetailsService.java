@@ -1,5 +1,7 @@
 package devseniorproyectofinal.appjuegos.services;
 
+import java.util.List;
+
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserDetailsRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 
@@ -9,13 +11,15 @@ public interface UserDetailsService {
     UserDetailsResponseDTO create(UserDetailsRequestDTO userDetailsResquest);
 
     // Metodo de Read for Id
-    UserResponseDTO readById(Long id);
+    UserDetailsResponseDTO readById(Long id);
 
-    // // Metodo de Read All
-    // List<UserResponseDTO> readAll();
+    // Metodo de Read All
+    List<UserDetailsResponseDTO> readAll();
 
-    // UserResponseDTO update(Long id, UserRequestDTO userRequestDTO);
+    // Metodo de actualizar
+    UserDetailsResponseDTO update(Long id, UserDetailsRequestDTO userRequestDTO);
 
-    // void delete(Long id);
+    // Metodo de eliminar
+    void delete(Long id);
 
 }

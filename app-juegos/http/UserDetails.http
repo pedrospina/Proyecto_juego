@@ -1,0 +1,12 @@
+###
+POST http://localhost:8080/api/users/details/register
+Content-Type: application/json
+
+{
+    "name": "Alejandro",
+    "lastName": "Fernandez",
+    "email": "alejofer@gmail.com",
+    "address": "Cra 55 #34 - J45",
+    "phone": "3124567289",
+    "city": "Bogota"
+}
