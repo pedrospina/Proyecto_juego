@@ -88,10 +88,12 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public void delete(Long id) {
+
         var userToDelete = userRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Error en el Id"));
 
         userRepository.delete(userToDelete);
+        
     }
     
 }

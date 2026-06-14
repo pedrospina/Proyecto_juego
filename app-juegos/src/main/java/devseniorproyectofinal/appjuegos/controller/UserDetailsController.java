@@ -31,30 +31,31 @@ public class UserDetailsController {
         return ResponseEntity.ok(userDetailsService.create(userDetailsRequestDTO));
     }
 
-    // // Metodo para la lectura de datos del User R -> Read for ID
-    // @GetMapping("view/{id}")
-    // public ResponseEntity<UserResponseDTO> userReadById(@PathVariable Long id){
-    //     return ResponseEntity.ok(userService.readById(id));
-    // }
+    // Metodo para la lectura de datos del UserDatails R -> Read for ID
+    @GetMapping("view/{id}")
+    public ResponseEntity<UserDetailsResponseDTO> userDetailsReadById(@PathVariable Long id){
+        return ResponseEntity.ok(userDetailsService.readById(id));
+    }
 
-    // // Metodo para la lectura de datos del User R -> ReadAll
-    // @GetMapping("/view/users")
-    // public List<UserResponseDTO> userReadAll(){
-    //     return userService.readAll();
-    // }
+    // Metodo para la lectura de datos del UserDetails R -> ReadAll
+    @GetMapping("/view/users")
+    public List<UserDetailsResponseDTO> userReadAll(){
+        return userDetailsService.readAll();
+    }
 
-    // // Metodo para la actualizar datos del User U -> Update
+    // Metodo para la actualizar datos del User U -> Update
 
-    // @PutMapping("/update/{id}")
-    // public ResponseEntity<UserResponseDTO> userUpdate(@PathVariable Long id, @RequestBody UserRequestDTO userRequestDTO){
-    //     return ResponseEntity.ok(userService.update(id, userRequestDTO));
-    // }
+    @PutMapping("/update/{id}")
+    public ResponseEntity<UserDetailsResponseDTO> userDetailsUpdate(@PathVariable Long id, @RequestBody UserDetailsRequestDTO userDetailsRequestDTO){
+        return ResponseEntity.ok(userDetailsService.update(id, userDetailsRequestDTO));
+    }
 
-    // // Metodo para eliminar datos del User D -> Delete
+    // Metodo para eliminar datos del User D -> Delete
 
-    // @DeleteMapping("/delete/{id}")
-    // public ResponseEntity<Void> userDelete(@PathVariable Long id){
-    //     userService.delete(id);
-    //     return ResponseEntity.noContent().build();
-    // }
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> userDetailsDelete(@PathVariable Long id){
+        userDetailsService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+    
 }

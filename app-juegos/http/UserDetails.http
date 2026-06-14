@@ -3,10 +3,32 @@ POST http://localhost:8080/api/users/details/register
 Content-Type: application/json
 
 {
-    "name": "Alejandro",
-    "lastName": "Fernandez",
-    "email": "alejofer@gmail.com",
-    "address": "Cra 55 #34 - J45",
-    "phone": "3124567289",
-    "city": "Bogota"
+    "name": "Felipe",
+    "lastName": "Urrego",
+    "email": "felipeurr@gmail.com",
+    "address": "Cra 21 #10 - R22",
+    "phone": "3125576288",
+    "city": "Cucuta"
 }
+
+###
+GET http://localhost:8080/api/users/details/view/1
+
+###
+GET http://localhost:8080/api/users/details/view/users
+
+###
+PUT http://localhost:8080/api/users/details/update/2
+Content-Type: application/json
+
+{
+    "name": "Maria",
+    "lastName": "Gonzales",
+    "email": "mariagonzales@gmail.com",
+    "address": "Cra 87 #11 - R10",
+    "phone": "3122398158",
+    "city": "Cali"
+}
+
+###
+DELETE http://localhost:8080/api/users/details/delete/3
