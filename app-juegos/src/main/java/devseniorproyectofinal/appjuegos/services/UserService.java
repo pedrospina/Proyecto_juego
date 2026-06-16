@@ -3,6 +3,7 @@ package devseniorproyectofinal.appjuegos.services;
 import java.util.List;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 
 public interface UserService {
@@ -13,11 +14,37 @@ public interface UserService {
     // Metodo de Read for Id
     UserResponseDTO readById(Long id);
 
+    // Metodo de Read for username
+    UserResponseDTO readByUsername(String username);
+
+    // Metodo de Read for type user
+    UserResponseDTO readByTypeUser(String type);
+
+    // Metodo de Read for name
+    UserResponseDTO readByName(String name);
+
+    // Metodo de Read for last name
+    UserResponseDTO readByLastName(String lastName);
+
+    // Metodo de Read for email
+    UserResponseDTO readByEmail(String email);
+
+    // Metodo de Read for city
+    UserResponseDTO readByCity(String city);
+
+    // Metodo de Read for name that contains
+    List<UserResponseDTO> readByNameContaining(String name);
+
+    // Metodo de Read for Id, para los detalles del usuario
+    UserDetailsResponseDTO readUserDetailsById(Long id);
+
     // Metodo de Read All
     List<UserResponseDTO> readAll();
-
+    
+    // Metodo de Update
     UserResponseDTO update(Long id, UserRequestDTO userRequestDTO);
 
+    // Metodo de Delete
     void delete(Long id);
 
 }

@@ -13,8 +13,29 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     // Busqueda por el id del user
     Optional<User> findById(Long id);
+    
+    // Busqueda por el username del user
+    Optional<User> findByUsername(String username);
+    
+    // Busqueda por el tipo de user
+    Optional<User> findByTypeUserIdTypeUser(String type);
+
+    // Busqueda por el nombre del user
+    Optional<User> findByUserDetailsName(String name);
+
+    // Busqueda por el apellido del user
+    Optional<User> findByUserDetailsLastName(String lastName);
 
     // Busqueda por el email del user
+    Optional<User> findByUserDetailsEmail(String email);
+
+    // Busqueda por la cidad del user
+    Optional<User> findByUserDetailsCity(String city);
+
+    // Busqueda por nombre que contiene
+    List<User> findByUserDetailsNameContaining(String name);
+
+    // Busqueda de todos los users
     List<User> findAll();
 
 }
