@@ -7,27 +7,20 @@ public record UserDetailsRequestDTO(
 
     @NotBlank(message = "Name es obligatorio")
     @Pattern(regexp = "^[A-Z]{2,50}$")
-    String name,
+    String id_order,
 
     @NotBlank(message = "Last Name es obligatorio")
     @Pattern(regexp = "^[A-Z]{2,50}$")
-    String lastName,
+    String id_product,
 
-    @NotBlank(message = "Email es obligatorio")
-    @Pattern(regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
-    String email,
+    @NotBlank(message = "Quamtity es obligatorio")
+    @Pattern(regexp = "(0-100)")
+    Long quamtity,
 
-    @NotBlank(message = "Phone es obligatorio")
-    @Pattern(regexp = "^[0-9]{10}$")
-    String phone,
+    @NotBlank(message = "Number es obligatorio")
+    @Pattern(regexp = "^(10000 - 1000000)$")
+    Number unit_price
 
-    @NotBlank(message = "Address es obligatorio")
-    @Pattern(regexp = "^[A-Za-z0-9\\s\\-]{5,100}$")
-    String address,
-    
-    @NotBlank(message = "City es obligatorio")
-    @Pattern(regexp = "^[A-Za-z\\s]{2,50}$")
-    String city
     
 ) {
 }
