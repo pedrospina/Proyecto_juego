@@ -8,7 +8,11 @@ public record UserDetailsResponseDTO(
 
     String email,
 
-    String phone
+    String address,
+
+    String phone,
+
+    String city
 
 ) {
 }

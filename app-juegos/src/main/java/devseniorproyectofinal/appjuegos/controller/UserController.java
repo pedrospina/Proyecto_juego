@@ -13,8 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 import devseniorproyectofinal.appjuegos.services.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -27,7 +29,7 @@ public class UserController {
 
     // Metodo para la creacion del usuario C -> Create
     @PostMapping("/register")
-    public ResponseEntity<UserResponseDTO> userCreate(@RequestBody UserRequestDTO userRequestDTO){
+    public ResponseEntity<UserResponseDTO> userCreate(@Valid @RequestBody UserRequestDTO userRequestDTO){
         return ResponseEntity.ok(userService.create(userRequestDTO));
     }
 
@@ -36,6 +38,13 @@ public class UserController {
     public ResponseEntity<UserResponseDTO> userReadById(@PathVariable Long id){
         return ResponseEntity.ok(userService.readById(id));
     }
+
+    // Metodo para la lectura de todos los datos del usuario
+    @GetMapping("view/details/{id}")
+    public ResponseEntity<UserDetailsResponseDTO> userDetailsReadById(@PathVariable Long id){
+        return ResponseEntity.ok(userService.readUserDetailsById(id));
+    }
+
 
     // Metodo para la lectura de datos del User R -> ReadAll
     @GetMapping("/view/users")
@@ -46,7 +55,7 @@ public class UserController {
     // Metodo para la actualizar datos del User U -> Update
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<UserResponseDTO> userUpdate(@PathVariable Long id, @RequestBody UserRequestDTO userRequestDTO){
+    public ResponseEntity<UserResponseDTO> userUpdate(@Valid @PathVariable Long id, @Valid @RequestBody UserRequestDTO userRequestDTO){
         return ResponseEntity.ok(userService.update(id, userRequestDTO));
     }
 

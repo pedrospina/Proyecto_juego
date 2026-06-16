@@ -1,27 +1,46 @@
 ###
-GET http://localhost:8080/api/users/view/1
+GET http://localhost:8080/api/users/view/4
 
 ###
 GET http://localhost:8080/api/users/view/users
+
+###
+GET http://localhost:8080/api/users/view/details/4
 
 ###
 POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "JuanGerrero",
-    "password": "Jjuan5666.",
-    "idTypeUser": 1
+    "username": "MarcoOlivo",
+    "password": "marc32324",
+    "idTypeUser": 2,
+    "userDetailsRequestDTO":{
+        "name": "Marco Jose",
+        "lastName": "Olivo Xon",
+        "email": "marcojose@gmail.com",
+        "address": "Cra 34 # 45 - 54",
+        "phone": "3214567829",
+        "city": "Ciudad de Panama"
+    }
 }
 
 ###
-PUT http://localhost:8080/api/users/update/2
+PUT http://localhost:8080/api/users/update/4
 Content-Type: application/json
 
 {
-    "username": "AlexSuarez",
-    "password": "Alexx1522.",
-    "idTypeUser": 1
+    "username": "JuanJose",
+    "password": "Juan2313",
+    "idTypeUser": 2,
+    "userDetailsRequestDTO":{
+        "name": "Juan Jose",
+        "lastName": "Martinez Suarez",
+        "email": "josemar@gmail.com",
+        "address": "Cra 22 # 22 - 44",
+        "phone": "3216673891",
+        "city": "Bogota"
+    }
 }
 
 ###
