@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import devseniorproyectofinal.appjuegos.model.entity.User;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -18,7 +19,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByUsername(String username);
     
     // Busqueda por el tipo de user
-    Optional<User> findByTypeUserIdTypeUser(String type);
+    List<User> findByTypeUserTypeUser(TypeUserEnum typeUser);
 
     // Busqueda por el nombre del user
     Optional<User> findByUserDetailsName(String name);

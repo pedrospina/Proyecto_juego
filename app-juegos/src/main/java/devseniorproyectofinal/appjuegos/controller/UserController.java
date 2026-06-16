@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 import devseniorproyectofinal.appjuegos.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -45,6 +46,17 @@ public class UserController {
         return ResponseEntity.ok(userService.readUserDetailsById(id));
     }
 
+    // Metodo para leer datos del user por el nombre
+    @GetMapping("view/username/{username}")
+    public ResponseEntity<UserResponseDTO> userReadByUserName(@PathVariable String username){
+        return ResponseEntity.ok(userService.readByUsername(username));
+    }
+
+    // Metodo para leer datos del user por el tipo de user    
+    @GetMapping("view/type/{type}")
+    public ResponseEntity<List<UserResponseDTO>> userReadByTypeUser(@PathVariable String type){
+        return ResponseEntity.ok(userService.readByTypeUser(TypeUserEnum.valueOf(type.toUpperCase())));
+    }
 
     // Metodo para la lectura de datos del User R -> ReadAll
     @GetMapping("/view/users")

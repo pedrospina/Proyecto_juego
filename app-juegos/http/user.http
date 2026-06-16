@@ -8,6 +8,12 @@ GET http://localhost:8080/api/users/view/users
 GET http://localhost:8080/api/users/view/details/4
 
 ###
+GET http://localhost:8080/api/users/view/username/MarcoOlivo
+
+###
+GET http://localhost:8080/api/users/view/type/USER
+
+###
 POST http://localhost:8080/api/users/register
 Content-Type: application/json
 

@@ -5,6 +5,7 @@ import java.util.List;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 
 public interface UserService {
     
@@ -18,7 +19,7 @@ public interface UserService {
     UserResponseDTO readByUsername(String username);
 
     // Metodo de Read for type user
-    UserResponseDTO readByTypeUser(String type);
+    List<UserResponseDTO> readByTypeUser(TypeUserEnum type);
 
     // Metodo de Read for name
     UserResponseDTO readByName(String name);

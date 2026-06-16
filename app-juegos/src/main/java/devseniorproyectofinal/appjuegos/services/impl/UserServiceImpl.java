@@ -10,6 +10,7 @@ import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 import devseniorproyectofinal.appjuegos.model.entity.User;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 import devseniorproyectofinal.appjuegos.repository.TypeUserRepository;
 import devseniorproyectofinal.appjuegos.repository.UserRepository;
 import devseniorproyectofinal.appjuegos.services.UserService;
@@ -74,10 +75,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponseDTO readByTypeUser(String type) {
-        var user = userRepository.findByTypeUserIdTypeUser(type)
-                .orElseThrow(() -> new RuntimeException("Error en el tipo de usuario"));
-        return userMapper.toResponseDTO(user);
+    public List<UserResponseDTO> readByTypeUser(TypeUserEnum type) {
+
+        var users = userRepository.findByTypeUserTypeUser(type);
+
+        return users.stream()
+                .map(userMapper::toResponseDTO)
+                .toList();
+
     }
 
     @Override
@@ -116,7 +121,8 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public UserDetailsResponseDTO readUserDetailsById(Long id) {
 
-        var user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("Error en el Id"));
+        var user = userRepository.findById(id).orElseThrow(
+                () -> new RuntimeException("Error en el Id"));
 
         return userMapper.toResponseDetailsDTO(user);
 
