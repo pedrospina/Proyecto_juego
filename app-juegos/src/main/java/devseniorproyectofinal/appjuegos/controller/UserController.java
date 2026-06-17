@@ -58,6 +58,36 @@ public class UserController {
         return ResponseEntity.ok(userService.readByTypeUser(TypeUserEnum.valueOf(type.toUpperCase())));
     }
 
+    // Metodo para leer por name
+    @GetMapping("view/name/{name}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByName(@PathVariable String name){
+        return ResponseEntity.ok(userService.readByName(name));
+    }
+
+    // Metodo para leer por last name
+    @GetMapping("view/lastname/{lastName}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByLastName(@PathVariable String lastName){
+        return ResponseEntity.ok(userService.readByLastName(lastName));
+    }
+
+    // Metodo para leer por email
+    @GetMapping("view/email/{email}")
+    public ResponseEntity<UserDetailsResponseDTO> userReadByEmail(@PathVariable String email){
+        return ResponseEntity.ok(userService.readByEmail(email));
+    }
+
+    // Metodo para leer por city
+    @GetMapping("view/city/{city}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByCity(@PathVariable String city){
+        return ResponseEntity.ok(userService.readByCity(city));
+    }
+
+    // Metodo para leer por name que contiene
+    @GetMapping("view/name-containing/{name}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByNameContaining(@PathVariable String name){
+        return ResponseEntity.ok(userService.readByNameContaining(name));
+    }
+
     // Metodo para la lectura de datos del User R -> ReadAll
     @GetMapping("/view/users")
     public List<UserResponseDTO> userReadAll(){
@@ -67,7 +97,7 @@ public class UserController {
     // Metodo para la actualizar datos del User U -> Update
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<UserResponseDTO> userUpdate(@Valid @PathVariable Long id, @Valid @RequestBody UserRequestDTO userRequestDTO){
+    public ResponseEntity<UserDetailsResponseDTO> userUpdate(@Valid @PathVariable Long id, @Valid @RequestBody UserRequestDTO userRequestDTO){
         return ResponseEntity.ok(userService.update(id, userRequestDTO));
     }
 
