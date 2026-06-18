@@ -203,4 +203,10 @@ public class UserServiceImpl implements UserService {
 
     }
 
+
+    @Override
+    @Transactional
+    public Long countUsers() {
+        return userRepository.count();
+    }
 }

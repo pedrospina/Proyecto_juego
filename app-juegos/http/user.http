@@ -66,3 +66,6 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:8080/api/users/delete/3
+
+###
+GET http://localhost:8080/api/users/count

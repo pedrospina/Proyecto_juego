@@ -89,23 +89,27 @@ public class UserController {
     }
 
     // Metodo para la lectura de datos del User R -> ReadAll
-    @GetMapping("/view/users")
+    @GetMapping("view/users")
     public List<UserResponseDTO> userReadAll(){
         return userService.readAll();
     }
 
     // Metodo para la actualizar datos del User U -> Update
-
-    @PutMapping("/update/{id}")
+    @PutMapping("update/{id}")
     public ResponseEntity<UserDetailsResponseDTO> userUpdate(@Valid @PathVariable Long id, @Valid @RequestBody UserRequestDTO userRequestDTO){
         return ResponseEntity.ok(userService.update(id, userRequestDTO));
     }
 
     // Metodo para eliminar datos del User D -> Delete
-
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("delete/{id}")
     public ResponseEntity<Void> userDelete(@PathVariable Long id){
         userService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // Metodo para contar el numero de usuarios
+    @GetMapping("count")
+    public ResponseEntity<Long> countUsers() {
+        return ResponseEntity.ok(userService.countUsers());
     }
 }

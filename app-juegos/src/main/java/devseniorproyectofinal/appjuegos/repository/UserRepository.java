@@ -41,5 +41,4 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     // Para saber si existe un user por el id de los detalles del user
     Boolean existsByUserDetailsIdUser(Long id);
-
 }

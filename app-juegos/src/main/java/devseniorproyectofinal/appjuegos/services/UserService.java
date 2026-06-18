@@ -48,4 +48,6 @@ public interface UserService {
     // Metodo de Delete
     void delete(Long id);
 
+    Long countUsers();
+
 }
