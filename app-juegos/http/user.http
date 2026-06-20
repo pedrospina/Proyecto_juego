@@ -8,40 +8,64 @@ GET http://localhost:8080/api/users/view/users
 GET http://localhost:8080/api/users/view/details/4
 
 ###
+GET http://localhost:8080/api/users/view/username/MarcoOlivo
+
+###
+GET http://localhost:8080/api/users/view/type/USER
+
+###
+GET http://localhost:8080/api/users/view/name/Juan Jose
+
+###
+GET http://localhost:8080/api/users/view/lastname/Martinez Suarez
+
+###
+GET http://localhost:8080/api/users/view/email/marcojose@gmail.com
+
+###
+GET http://localhost:8080/api/users/view/city/Bogota
+
+###
+GET http://localhost:8080/api/users/view/name-containing/Jo
+
+###
 POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "MarcoOlivo",
-    "password": "marc32324",
-    "idTypeUser": 2,
+    "username": "JuanJose",
+    "password": "juanjose211",
+    "idTypeUser": 1,
     "userDetailsRequestDTO":{
-        "name": "Marco Jose",
-        "lastName": "Olivo Xon",
-        "email": "marcojose@gmail.com",
-        "address": "Cra 34 # 45 - 54",
-        "phone": "3214567829",
-        "city": "Ciudad de Panama"
+        "name": "Juan Jose",
+        "lastName": "Martinez Sanchez",
+        "email": "jujose@gmail.com",
+        "address": "Cra 21 # 54 - 55",
+        "phone": "3213374832",
+        "city": "Paris"
     }
 }
 
 ###
-PUT http://localhost:8080/api/users/update/4
+PUT http://localhost:8080/api/users/update/16
 Content-Type: application/json
 
 {
-    "username": "JuanJose",
-    "password": "Juan2313",
+    "username": "LauraSofia",
+    "password": "laurasofiakey16",
     "idTypeUser": 2,
-    "userDetailsRequestDTO":{
-        "name": "Juan Jose",
-        "lastName": "Martinez Suarez",
-        "email": "josemar@gmail.com",
-        "address": "Cra 22 # 22 - 44",
-        "phone": "3216673891",
-        "city": "Bogota"
+    "userDetailsRequestDTO": {
+        "name": "Laura Sofia",
+        "lastName": "Gaitan Vargas",
+        "email": "laurasgaitan@gmail.com",
+        "address": "Avenida 19 # 100 - 30",
+        "phone": "3001234567",
+        "city": "Pereira"
     }
 }
 
 ###
 DELETE http://localhost:8080/api/users/delete/3
+
+###
+GET http://localhost:8080/api/users/count

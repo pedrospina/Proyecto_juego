@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import devseniorproyectofinal.appjuegos.model.entity.User;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -18,19 +19,19 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByUsername(String username);
     
     // Busqueda por el tipo de user
-    Optional<User> findByTypeUserIdTypeUser(String type);
+    List<User> findByTypeUserTypeUser(TypeUserEnum typeUser);
 
     // Busqueda por el nombre del user
-    Optional<User> findByUserDetailsName(String name);
+    List<User> findByUserDetailsName(String name);
 
     // Busqueda por el apellido del user
-    Optional<User> findByUserDetailsLastName(String lastName);
+    List<User> findByUserDetailsLastName(String lastName);
 
     // Busqueda por el email del user
     Optional<User> findByUserDetailsEmail(String email);
 
     // Busqueda por la cidad del user
-    Optional<User> findByUserDetailsCity(String city);
+    List<User> findByUserDetailsCity(String city);
 
     // Busqueda por nombre que contiene
     List<User> findByUserDetailsNameContaining(String name);
@@ -38,4 +39,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // Busqueda de todos los users
     List<User> findAll();
 
+    // Para saber si existe un user por el id de los detalles del user
+    Boolean existsByUserDetailsIdUser(Long id);
 }
