@@ -20,7 +20,7 @@ GET http://localhost:8080/api/users/view/name/Juan Jose
 GET http://localhost:8080/api/users/view/lastname/Martinez Suarez
 
 ###
-GET http://localhost:8080/api/users/view/email/marcojose@gmail.com
+GET http://localhost:8080/api/users/view/email/marcoxon@gmail.com
 
 ###
 GET http://localhost:8080/api/users/view/city/Bogota
