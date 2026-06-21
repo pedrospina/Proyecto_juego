@@ -1,0 +1,10 @@
+###
+POST http://localhost:8080/api/supplier/register
+Content-Type: application/json
+
+{
+    "nit": "896547382",
+    "company": "Amayas sas",
+    "contact": "Jose Amaya",
+    "phoneContact": "3215674834"
+}
