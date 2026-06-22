@@ -9,6 +9,10 @@ public record SupplierRequestDTO(
     @Pattern(regexp = "^[0-9]{9}$", message = "Nit debe contener 9 digitos")
     String nit,
 
+    @NotBlank(message = "El numero de verificacion es obligatorio")
+    @Pattern(regexp = "^[0-9]$", message = "Nverf debe contener 1 digitos")
+    String numberVerf,
+
     @NotBlank(message = "Company es obligatorio")
     @Pattern(regexp = "^[a-zA-Z0-9 ]{2,50}$", message = "Company debe contener entre 2 y 50 caracteres alfanumericos")
     String company,

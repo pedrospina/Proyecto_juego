@@ -21,7 +21,7 @@ public interface SupplierRepository extends JpaRepository<Supplier,Long> {
     Optional<Supplier> findByCompany(String company);
 
     // Metodo para buscar un proveedor por su contacto
-    Optional<Supplier> findByContact(String contact);
+    List<Supplier> findByContactContaining(String contact);
 
     // Metodo para buscar un proveedor por su telefono de contacto
     Optional<Supplier> findByPhoneContact(String phoneContact);
@@ -30,6 +30,6 @@ public interface SupplierRepository extends JpaRepository<Supplier,Long> {
     List<Supplier> findAll();
 
     // Metodo para comprobar si existe un proveedor por su id
-    boolean existsById(Long idSupplier);
+    boolean existsByNit(String nit);
 
 }

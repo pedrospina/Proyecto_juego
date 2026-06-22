@@ -3,8 +3,48 @@ POST http://localhost:8080/api/supplier/register
 Content-Type: application/json
 
 {
-    "nit": "896547382",
-    "company": "Amayas sas",
-    "contact": "Jose Amaya",
-    "phoneContact": "3215674834"
+    "nit": "344567483",
+    "numberVerf": 1,
+    "company": "HDJ SAS",
+    "contact": "Juan Lopera",
+    "phoneContact": "3214573662"
 }
+
+###
+GET http://localhost:8080/api/supplier/nit
+Content-Type: application/json
+
+{
+    "nit": "896547382",
+    "digitoVerf": 1
+}
+
+###
+GET http://localhost:8080/api/supplier/id/8
+
+###
+GET http://localhost:8080/api/supplier/company/Cordobas SAS
+
+###
+GET http://localhost:8080/api/supplier/contact/Juan
+
+###
+GET http://localhost:8080/api/supplier/phoneContact/3214536728
+
+###
+GET http://localhost:8080/api/supplier/all
+
+###
+PUT http://localhost:8080/api/supplier/update/5
+Content-Type: application/json
+
+{
+    "nit": "345763098",
+    "numberVerf": 2,
+    "company": "Manzanares SAS",
+    "contact": "Carlos Fernandez",
+    "phoneContact": "3213457876"
+}
+
+###
+DELETE http://localhost:8080/api/supplier/delete/7
