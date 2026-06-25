@@ -1,0 +1,30 @@
+package devseniorproyectofinal.appjuegos.services;
+
+import java.util.List;
+
+import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
+
+public interface ProductService {
+    
+    // Metodo de Create
+    ProductResponseDTO createProduct(ProductRequestDTO productRequestDTO);
+
+    // Metodo de Read for Id
+    ProductResponseDTO readProductById(Long id);
+
+    // Metodo de Read for name
+    ProductResponseDTO readProductByName(String name);
+
+    // Metodo de Read for name that contains
+    List<ProductResponseDTO> readProductByNameContaining(String name);
+
+    // Metodo de Read for type product
+    ProductResponseDTO readProductByTypeProduct(String typeProduct);
+
+    // Metodo de Read for price
+    ProductResponseDTO readProductByPrice(double price);
+
+    // Metodo de Read All
+    Iterable<ProductResponseDTO> readAllProducts();
+}
