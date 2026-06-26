@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Pattern;
 public record ProductRequestDTO(
 
     @NotBlank(message = "Name product es obligatorio")
-    @Pattern(regexp = "^[a-zA-Z1-9]{2,50}$")
+    @Pattern(regexp = "^[a-zA-Z ]{2,50}$")
     String nameProduct,
 
     @NotNull(message = "Type product es obligatorio")
@@ -20,7 +20,7 @@ public record ProductRequestDTO(
     Long idTypeProduct,
 
     @NotBlank(message = "La descripción del producto es obligatoria")
-    @Pattern(regexp = "^[a-zA-Z1-9]{2,100}$")
+    @Pattern(regexp = "^[a-zA-Z1-9 ]{2,100}$")
     String description,
 
     @NotNull(message = "El precio del producto es obligatorio")

@@ -1,0 +1,68 @@
+package devseniorproyectofinal.appjuegos.services.impl;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import devseniorproyectofinal.appjuegos.mapper.ProductMapper;
+import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
+import devseniorproyectofinal.appjuegos.repository.ProductRepository;
+import devseniorproyectofinal.appjuegos.services.ProductService;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ProductServiceImpl implements ProductService {
+
+    private final ProductRepository productRepository;
+    private final ProductMapper productMapper;
+
+    @Override
+    public ProductResponseDTO createProduct(ProductRequestDTO productRequestDTO) {
+        
+        var entity = productMapper.toEntity(productRequestDTO);
+
+        var entitySaved = productRepository.save(entity);
+
+        return productMapper.toResponseDTO(entitySaved);
+        
+    }
+
+    @Override
+    public ProductResponseDTO readProductById(Long id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readProductById'");
+    }
+
+    @Override
+    public ProductResponseDTO readProductByName(String name) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readProductByName'");
+    }
+
+    @Override
+    public List<ProductResponseDTO> readProductByNameContaining(String name) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readProductByNameContaining'");
+    }
+
+    @Override
+    public ProductResponseDTO readProductByTypeProduct(String typeProduct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readProductByTypeProduct'");
+    }
+
+    @Override
+    public ProductResponseDTO readProductByPrice(double price) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readProductByPrice'");
+    }
+
+    @Override
+    public Iterable<ProductResponseDTO> readAllProducts() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readAllProducts'");
+    }
+    
+}

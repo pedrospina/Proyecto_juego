@@ -1,0 +1,11 @@
+###
+POST http://localhost:8080/api/products/register
+Content-Type: application/json
+
+{
+    "nameProduct": "PC Levono ThinkPad",
+    "idTypeProduct": 1,
+    "description": "Un pc Lenovo ThinkPad linea empresarial",
+    "price": 4000000.09,
+    "stock": 10
+}

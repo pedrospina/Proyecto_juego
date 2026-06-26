@@ -4,12 +4,12 @@ public record ProductResponseDTO(
 
     String name,
 
+    String typeProduct,
+    
     String description,
 
     double price,
 
-    int stock,
-
-    String typeProduct
+    int stock
     
 ) {}
