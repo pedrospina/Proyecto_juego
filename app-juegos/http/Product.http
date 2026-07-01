@@ -12,3 +12,6 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8080/api/products/view/2
+
+###
+GET http://localhost:8080/api/products/view/name/PC Levono ThinkPad

@@ -33,5 +33,10 @@ public class ProductController {
         return ResponseEntity.ok(productService.readProductById(id));
     }
 
+    // Metodo para la lectura de datos del Product R -> Read for Name
+    @GetMapping("view/name/{name}")
+    public ResponseEntity<ProductResponseDTO> productReadByName(@PathVariable String name) {
+        return ResponseEntity.ok(productService.readProductByName(name));
+    }
 
 }
