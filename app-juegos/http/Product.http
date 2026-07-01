@@ -9,3 +9,6 @@ Content-Type: application/json
     "price": 4000000.09,
     "stock": 10
 }
+
+###
+GET http://localhost:8080/api/products/view/2

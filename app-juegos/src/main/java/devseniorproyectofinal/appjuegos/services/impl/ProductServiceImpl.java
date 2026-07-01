@@ -20,25 +20,30 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductResponseDTO createProduct(ProductRequestDTO productRequestDTO) {
-        
+
         var entity = productMapper.toEntity(productRequestDTO);
 
         var entitySaved = productRepository.save(entity);
 
         return productMapper.toResponseDTO(entitySaved);
-        
+
     }
 
     @Override
     public ProductResponseDTO readProductById(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'readProductById'");
+
+        var entity = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        return productMapper.toResponseDTO(entity);
     }
 
     @Override
     public ProductResponseDTO readProductByName(String name) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'readProductByName'");
+        var entity = productRepository.findByNameProduct(name)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        return productMapper.toResponseDTO(entity);
     }
 
     @Override
@@ -64,5 +69,5 @@ public class ProductServiceImpl implements ProductService {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'readAllProducts'");
     }
-    
+
 }

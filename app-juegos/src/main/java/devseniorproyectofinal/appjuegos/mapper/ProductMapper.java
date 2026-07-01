@@ -17,7 +17,7 @@ public interface ProductMapper {
     Product toEntity(ProductRequestDTO dto);
 
     // Mapea para devolver un response
-    @Mapping(target = "typeProduct", source = "typeProduct.typeProduct")
+    @Mapping(target = "typeProduct", source = "typeProduct.idTypeProduct")
     @Mapping(target = "name", source = "nameProduct")
     ProductResponseDTO toResponseDTO(Product product);
 

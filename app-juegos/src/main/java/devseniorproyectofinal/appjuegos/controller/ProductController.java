@@ -1,6 +1,8 @@
 package devseniorproyectofinal.appjuegos.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,15 +14,24 @@ import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/products")
 public class ProductController {
     
     private final ProductService productService;
 
+    // Metodo para la creacion de un producto C -> Create
     @PostMapping("/register")
     public ResponseEntity<ProductResponseDTO> registerProduct(@Valid @RequestBody ProductRequestDTO productRequestDTO) {
         return ResponseEntity.ok(productService.createProduct(productRequestDTO));
     }
+
+    // Metodo para la lectura de datos del Product R -> Read for ID
+    @GetMapping("view/{id}")
+    public ResponseEntity<ProductResponseDTO> productReadById(@PathVariable Long id) {
+        return ResponseEntity.ok(productService.readProductById(id));
+    }
+
+
 }
