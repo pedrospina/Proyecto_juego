@@ -20,7 +20,7 @@ public interface ProductService {
     List<ProductResponseDTO> readProductByNameContaining(String name);
 
     // Metodo de Read for type product
-    ProductResponseDTO readProductByTypeProduct(String typeProduct);
+    List<ProductResponseDTO> readProductByTypeProduct(String typeProduct);
 
     // Metodo de Read for price
     ProductResponseDTO readProductByPrice(double price);

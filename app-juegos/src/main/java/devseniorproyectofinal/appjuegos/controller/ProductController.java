@@ -51,4 +51,16 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
+    // Metodo para la lectura de datos del product R -> Read for Type
+    @GetMapping("view/type/{type}")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByType(@PathVariable String type) {
+
+        var products = productService.readProductByTypeProduct(type);
+        if (products.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(products);
+    }
+
 }

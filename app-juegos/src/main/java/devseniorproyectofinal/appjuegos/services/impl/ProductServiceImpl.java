@@ -59,9 +59,16 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ProductResponseDTO readProductByTypeProduct(String typeProduct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'readProductByTypeProduct'");
+    public List<ProductResponseDTO> readProductByTypeProduct(String typeProduct) {
+        
+        // var entities = productRepository.findByTypeProductIdTypeProduct(typeProduct);
+
+        // return entities.stream()
+        //         .map(productMapper::toResponseDTO)
+        //         .toList();
+
+        return null;
+
     }
 
     @Override
