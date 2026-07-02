@@ -1,5 +1,7 @@
 package devseniorproyectofinal.appjuegos.controller;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,6 +39,16 @@ public class ProductController {
     @GetMapping("view/name/{name}")
     public ResponseEntity<ProductResponseDTO> productReadByName(@PathVariable String name) {
         return ResponseEntity.ok(productService.readProductByName(name));
+    }
+
+    // Metodo para la lectura de datos del Product R -> Read for Name Containing
+    @GetMapping("view/name/containing/{name}")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByNameContaining(@PathVariable String name) {
+        var products = productService.readProductByNameContaining(name);
+        if (products.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(products);
     }
 
 }

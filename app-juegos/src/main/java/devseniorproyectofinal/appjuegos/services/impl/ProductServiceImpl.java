@@ -40,6 +40,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductResponseDTO readProductByName(String name) {
+
         var entity = productRepository.findByNameProduct(name)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
@@ -48,8 +49,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<ProductResponseDTO> readProductByNameContaining(String name) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'readProductByNameContaining'");
+
+        var entities = productRepository.findByNameProductContaining(name);
+
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
+
     }
 
     @Override

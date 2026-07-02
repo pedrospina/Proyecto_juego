@@ -3,11 +3,11 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "PC Levono ThinkPad",
+    "nameProduct": "Teclado HP",
     "idTypeProduct": 1,
-    "description": "Un pc Lenovo ThinkPad linea empresarial",
-    "price": 4000000.09,
-    "stock": 10
+    "description": "Teclado HP",
+    "price": 70000,
+    "stock": 50
 }
 
 ###
@@ -15,3 +15,6 @@ GET http://localhost:8080/api/products/view/2
 
 ###
 GET http://localhost:8080/api/products/view/name/PC Levono ThinkPad
+
+###
+GET http://localhost:8080/api/products/view/name/containing/PC
