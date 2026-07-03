@@ -4,6 +4,7 @@ import java.util.List;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
+import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 
 public interface ProductService {
     
@@ -20,7 +21,7 @@ public interface ProductService {
     List<ProductResponseDTO> readProductByNameContaining(String name);
 
     // Metodo de Read for type product
-    List<ProductResponseDTO> readProductByTypeProduct(String typeProduct);
+    List<ProductResponseDTO> readProductByTypeProduct(TypeProductEnum typeProduct);
 
     // Metodo de Read for price
     ProductResponseDTO readProductByPrice(double price);

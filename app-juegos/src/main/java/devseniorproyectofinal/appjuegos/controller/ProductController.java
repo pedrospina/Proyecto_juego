@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
+import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @RequestMapping("/api/products")
 public class ProductController {
-    
+
     private final ProductService productService;
 
     // Metodo para la creacion de un producto C -> Create
@@ -55,12 +56,15 @@ public class ProductController {
     @GetMapping("view/type/{type}")
     public ResponseEntity<List<ProductResponseDTO>> productReadByType(@PathVariable String type) {
 
-        var products = productService.readProductByTypeProduct(type);
+        var typeEnum = TypeProductEnum.valueOf(type.toUpperCase());
+
+        var products = productService.readProductByTypeProduct(typeEnum);
         if (products.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
 
         return ResponseEntity.ok(products);
+        
     }
 
 }

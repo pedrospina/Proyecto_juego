@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import devseniorproyectofinal.appjuegos.model.entity.Product;
+import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
@@ -21,7 +22,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByNameProductContaining(String nameProduct);
 
     // Buscar productos por tipo de producto
-    List<Product> findByTypeProductIdTypeProduct(Long idTypeProduct);
+    List<Product> findByTypeProductTypeProduct(TypeProductEnum typeProduct);
 
     // Buscar productos por precio
     List<Product> findByPrice(double price);

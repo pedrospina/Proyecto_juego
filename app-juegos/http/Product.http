@@ -18,3 +18,6 @@ GET http://localhost:8080/api/products/view/name/PC Levono ThinkPad
 
 ###
 GET http://localhost:8080/api/products/view/name/containing/PC
+
+###
+GET http://localhost:8080/api/products/view/type/Software

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import devseniorproyectofinal.appjuegos.mapper.ProductMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
+import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import lombok.RequiredArgsConstructor;
@@ -59,15 +60,13 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductResponseDTO> readProductByTypeProduct(String typeProduct) {
-        
-        // var entities = productRepository.findByTypeProductIdTypeProduct(typeProduct);
+    public List<ProductResponseDTO> readProductByTypeProduct(TypeProductEnum typeProduct) {
 
-        // return entities.stream()
-        //         .map(productMapper::toResponseDTO)
-        //         .toList();
+        var entities = productRepository.findByTypeProductTypeProduct(typeProduct);
 
-        return null;
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
 
     }
 

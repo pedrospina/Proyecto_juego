@@ -17,9 +17,9 @@ import lombok.Setter;
 
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-@Getter
 @Setter
+@Getter
+@Builder
 @Entity
 @Table(name = "type_user")
 public class TypeUser {
