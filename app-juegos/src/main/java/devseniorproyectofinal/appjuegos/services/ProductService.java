@@ -24,7 +24,7 @@ public interface ProductService {
     List<ProductResponseDTO> readProductByTypeProduct(TypeProductEnum typeProduct);
 
     // Metodo de Read for price
-    ProductResponseDTO readProductByPrice(double price);
+    List<ProductResponseDTO> readProductByPrice(double price);
 
     // Metodo de Read All
     Iterable<ProductResponseDTO> readAllProducts();

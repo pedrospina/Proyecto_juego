@@ -10,6 +10,7 @@ import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
 import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
 import devseniorproyectofinal.appjuegos.services.ProductService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -20,6 +21,7 @@ public class ProductServiceImpl implements ProductService {
     private final ProductMapper productMapper;
 
     @Override
+    @Transactional
     public ProductResponseDTO createProduct(ProductRequestDTO productRequestDTO) {
 
         var entity = productMapper.toEntity(productRequestDTO);
@@ -71,9 +73,18 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ProductResponseDTO readProductByPrice(double price) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'readProductByPrice'");
+    public List<ProductResponseDTO> readProductByPrice(double price) {
+        
+        var entities = productRepository.findByPrice(price);
+
+        if (entities.isEmpty()) {
+            throw new RuntimeException("Product not found");
+        }
+
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
+
     }
 
     @Override

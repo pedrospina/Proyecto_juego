@@ -3,11 +3,11 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "Teclado HP",
-    "idTypeProduct": 1,
-    "description": "Teclado HP",
-    "price": 70000,
-    "stock": 50
+    "nameProduct": "Computador HP 4533TX",
+    "idTypeProduct": 2,
+    "description": "Computador HP 4533TX Ultimate Generation",
+    "price": 4000000.09,
+    "stock": 25
 }
 
 ###
@@ -21,3 +21,6 @@ GET http://localhost:8080/api/products/view/name/containing/PC
 
 ###
 GET http://localhost:8080/api/products/view/type/Software
+
+###
+GET http://localhost:8080/api/products/view/price/4000000.09

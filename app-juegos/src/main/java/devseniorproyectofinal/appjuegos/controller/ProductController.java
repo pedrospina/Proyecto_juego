@@ -67,4 +67,18 @@ public class ProductController {
         
     }
 
+    // Metodo para la lectura de datos del product R -> Read for Price
+    @GetMapping("view/price/{price}")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByPrice(@PathVariable double price) {
+
+        var products = productService.readProductByPrice(price);
+        
+        if (products.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(products);
+
+    }
+
 }
