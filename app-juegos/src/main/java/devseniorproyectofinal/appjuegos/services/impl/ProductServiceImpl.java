@@ -33,6 +33,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public ProductResponseDTO readProductById(Long id) {
 
         var entity = productRepository.findById(id)
@@ -42,6 +43,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public ProductResponseDTO readProductByName(String name) {
 
         var entity = productRepository.findByNameProduct(name)
@@ -51,6 +53,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public List<ProductResponseDTO> readProductByNameContaining(String name) {
 
         var entities = productRepository.findByNameProductContaining(name);
@@ -62,6 +65,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public List<ProductResponseDTO> readProductByTypeProduct(TypeProductEnum typeProduct) {
 
         var entities = productRepository.findByTypeProductTypeProduct(typeProduct);
@@ -73,6 +77,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public List<ProductResponseDTO> readProductByPrice(double price) {
         
         var entities = productRepository.findByPrice(price);
@@ -87,8 +92,8 @@ public class ProductServiceImpl implements ProductService {
 
     }
 
-
     @Override
+    @Transactional
     public List<ProductResponseDTO> readProductByStock(int stock) {
 
         var entities = productRepository.findByStock(stock);
@@ -104,9 +109,15 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public Iterable<ProductResponseDTO> readAllProducts() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'readAllProducts'");
+        
+        var entities = productRepository.findAll();
+
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
+
     }
 
 }

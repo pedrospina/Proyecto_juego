@@ -95,4 +95,10 @@ public class ProductController {
 
     }
 
+    // Metodo para la lectura de todos los productos R -> Read All
+    @GetMapping("view/all")
+    public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll() {
+        return ResponseEntity.ok(productService.readAllProducts());
+    }
+
 }

@@ -27,3 +27,6 @@ GET http://localhost:8080/api/products/view/price/4000000.09
 
 ###
 GET http://localhost:8080/api/products/view/stock/10
+
+###
+GET http://localhost:8080/api/products/view/all
