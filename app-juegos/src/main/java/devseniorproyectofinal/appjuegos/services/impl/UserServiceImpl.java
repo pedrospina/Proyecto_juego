@@ -164,8 +164,9 @@ public class UserServiceImpl implements UserService {
         // Actualizamos los campos del usuario
         userToUpdate.setUsername(userRequestDTO.username());
         userToUpdate.setPassword(userRequestDTO.password());
+
         userToUpdate.setTypeUser(typeUserRepository.findById(userRequestDTO.idTypeUser())
-                .orElseThrow(() -> new RuntimeException("El id es incorrecto")));
+                .orElseThrow(() -> new RuntimeException("El id del tipo de usuario es incorrecto")));
 
         if(!userRepository.existsByUserDetailsIdUser(id)){
             userToUpdate.setUserDetails(new UserDetails());

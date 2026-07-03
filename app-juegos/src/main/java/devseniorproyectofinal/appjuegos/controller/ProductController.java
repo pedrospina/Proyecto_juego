@@ -6,12 +6,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
+import devseniorproyectofinal.appjuegos.model.entity.Product;
 import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.validation.Valid;
@@ -99,6 +101,12 @@ public class ProductController {
     @GetMapping("view/all")
     public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll() {
         return ResponseEntity.ok(productService.readAllProducts());
+    }
+
+    // Metodo para la actualizacion de un producto U -> Update
+    @PutMapping("update/{id}")
+    public ResponseEntity<Product> productUpdate(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO productRequestDTO) {
+        return ResponseEntity.ok(productService.updateProduct(id, productRequestDTO));
     }
 
 }

@@ -30,3 +30,15 @@ GET http://localhost:8080/api/products/view/stock/10
 
 ###
 GET http://localhost:8080/api/products/view/all
+
+###
+PUT http://localhost:8080/api/products/update/2
+Content-Type: application/json
+
+{
+    "nameProduct": "Teclado HEAD Gamer RGB",
+    "idTypeProduct": 2,
+    "description": "Teclado HEAD Gamer RGB",
+    "price": 150000.00,
+    "stock": 20
+}
