@@ -28,6 +28,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByPrice(double price);
 
     // Buscar productos por stock
-    Optional<Product> findByStock(int stock);
+    List<Product> findByStock(int stock);
     
 }

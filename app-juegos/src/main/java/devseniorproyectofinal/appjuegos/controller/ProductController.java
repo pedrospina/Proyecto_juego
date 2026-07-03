@@ -81,4 +81,18 @@ public class ProductController {
 
     }
 
+    // Metodo para la lectura de datos del product R -> Read for Stock
+    @GetMapping("view/stock/{stock}")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByStock(@PathVariable int stock) {
+
+        var products = productService.readProductByStock(stock);
+        
+        if (products.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(products);
+
+    }
+
 }

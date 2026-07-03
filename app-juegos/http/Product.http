@@ -20,7 +20,10 @@ GET http://localhost:8080/api/products/view/name/PC Levono ThinkPad
 GET http://localhost:8080/api/products/view/name/containing/PC
 
 ###
-GET http://localhost:8080/api/products/view/type/Software
+GET http://localhost:8080/api/products/view/type/Hardware
 
 ###
 GET http://localhost:8080/api/products/view/price/4000000.09
+
+###
+GET http://localhost:8080/api/products/view/stock/10

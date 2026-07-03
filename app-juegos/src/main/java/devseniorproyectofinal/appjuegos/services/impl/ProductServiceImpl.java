@@ -87,6 +87,22 @@ public class ProductServiceImpl implements ProductService {
 
     }
 
+
+    @Override
+    public List<ProductResponseDTO> readProductByStock(int stock) {
+
+        var entities = productRepository.findByStock(stock);
+
+        if (entities.isEmpty()) {
+            throw new RuntimeException("Product not found");
+        }
+
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
+    
+    }
+
     @Override
     public Iterable<ProductResponseDTO> readAllProducts() {
         // TODO Auto-generated method stub
