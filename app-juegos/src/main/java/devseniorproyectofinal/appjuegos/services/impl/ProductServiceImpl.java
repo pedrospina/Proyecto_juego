@@ -29,6 +29,14 @@ public class ProductServiceImpl implements ProductService {
 
         var entity = productMapper.toEntity(productRequestDTO);
 
+        var typeProduct = typeProductRepository.findById(productRequestDTO.idTypeProduct())
+                .orElseThrow(() -> new RuntimeException("Type Product not found"));
+
+        var productDetails = entity.getProductDetails();
+
+        entity.setTypeProduct(typeProduct);
+        entity.setProductDetails(productDetails);
+
         var entitySaved = productRepository.save(entity);
 
         return productMapper.toResponseDTO(entitySaved);
@@ -43,6 +51,7 @@ public class ProductServiceImpl implements ProductService {
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
         return productMapper.toResponseDTO(entity);
+
     }
 
     @Override
@@ -53,6 +62,7 @@ public class ProductServiceImpl implements ProductService {
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
         return productMapper.toResponseDTO(entity);
+
     }
 
     @Override
@@ -83,7 +93,7 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public List<ProductResponseDTO> readProductByPrice(double price) {
 
-        var entities = productRepository.findByPrice(price);
+        var entities = productRepository.findByProductDetailsPrice(price);
 
         if (entities.isEmpty()) {
             throw new RuntimeException("Product not found");
@@ -124,24 +134,50 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public Product updateProduct(Long id, ProductRequestDTO productRequestDTO) {
 
-        var entity = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found for update"));
+        // var entity = productRepository.findById(id)
+        // .orElseThrow(() -> new RuntimeException("Product not found for update"));
 
-        entity.setNameProduct(productRequestDTO.nameProduct());
+        // entity.setNameProduct(productRequestDTO.nameProduct());
+
+        // var typeProduct =
+        // typeProductRepository.findById(productRequestDTO.idTypeProduct())
+        // .orElseThrow(() -> new RuntimeException("Type Product not found for
+        // update"));
+
+        // entity.setTypeProduct(typeProduct);
+        // entity.setDescription(productRequestDTO.description());
+        // entity.setPrice(productRequestDTO.price());
+        // entity.setStock(productRequestDTO.stock());
+
+        // var entityUpdated = productRepository.save(entity);
+
+        // return entityUpdated;
+
+        return null;
+
+    }
+
+    @Override
+    public Product create2(ProductRequestDTO productRequestDTO) {
+
+        var entity = productMapper.toEntity(productRequestDTO);
 
         var typeProduct = typeProductRepository.findById(productRequestDTO.idTypeProduct())
-                .orElseThrow(() -> new RuntimeException("Type Product not found for update"));
+                .orElseThrow(() -> new RuntimeException("Type Product not found"));
+
+        var productDetails = entity.getProductDetails();
+
+        productDetails.setProduct(entity);
 
         entity.setTypeProduct(typeProduct);
-        entity.setDescription(productRequestDTO.description());
-        entity.setPrice(productRequestDTO.price());
-        entity.setStock(productRequestDTO.stock());
+        entity.setProductDetails(productDetails);
 
-        var entityUpdated = productRepository.save(entity);
+        var entitySaved = productRepository.save(entity);
 
-        return entityUpdated;
+        return entitySaved;
 
     }
 

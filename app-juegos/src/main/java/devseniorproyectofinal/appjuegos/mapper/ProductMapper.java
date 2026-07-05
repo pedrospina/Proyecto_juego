@@ -14,6 +14,9 @@ public interface ProductMapper {
     // Maper para devolver una entidad de un request
     @Mapping(target = "idProduct", ignore = true)
     @Mapping(target = "typeProduct.idTypeProduct", source = "idTypeProduct")
+    @Mapping(target = "productDetails", source = "productDetailsRequestDTO")
+    @Mapping(target = "productDetails.idProduct", ignore = true)
+    @Mapping(target = "productDetails.product", ignore = true)
     Product toEntity(ProductRequestDTO dto);
 
     // Mapea para devolver un response

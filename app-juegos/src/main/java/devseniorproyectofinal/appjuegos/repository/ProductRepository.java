@@ -25,7 +25,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByTypeProductTypeProduct(TypeProductEnum typeProduct);
 
     // Buscar productos por precio
-    List<Product> findByPrice(double price);
+    List<Product> findByProductDetailsPrice(double price);
 
     // Buscar productos por stock
     List<Product> findByStock(int stock);

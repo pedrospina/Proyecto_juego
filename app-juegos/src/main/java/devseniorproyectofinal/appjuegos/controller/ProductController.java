@@ -106,7 +106,15 @@ public class ProductController {
     // Metodo para la actualizacion de un producto U -> Update
     @PutMapping("update/{id}")
     public ResponseEntity<Product> productUpdate(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO productRequestDTO) {
+
         return ResponseEntity.ok(productService.updateProduct(id, productRequestDTO));
+        
+    }
+
+    @PostMapping("/createtwo")
+    public ResponseEntity<Product> createProduct2(@Valid @RequestBody ProductRequestDTO productRequestDTO) {
+        Product createdProduct = productService.create2(productRequestDTO);
+        return ResponseEntity.ok(createdProduct);
     }
 
 }

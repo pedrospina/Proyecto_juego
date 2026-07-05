@@ -5,9 +5,12 @@ Content-Type: application/json
 {
     "nameProduct": "Computador HP 4533TX",
     "idTypeProduct": 2,
-    "description": "Computador HP 4533TX Ultimate Generation",
-    "price": 4000000.09,
-    "stock": 25
+    "stock": 25,
+    "productDetailsRequestDTO":{
+        "description": "Computador HP 4533TX Ultimate Generation",
+        "price": 4000000.09,
+        "reference": "HP4343244H"
+    }
 }
 
 ###
@@ -41,4 +44,19 @@ Content-Type: application/json
     "description": "Teclado HEAD Gamer RGB",
     "price": 150000.00,
     "stock": 20
+}
+
+###
+POST http://localhost:8080/api/products/createtwo
+Content-Type: application/json
+
+{
+    "nameProduct": "Computador HP 4533TX",
+    "idTypeProduct": 2,
+    "stock": 25,
+    "productDetailsRequestDTO":{
+        "description": "Computador HP 4533TX Ultimate Generation",
+        "price": 4000000.09,
+        "reference": "HP4343244H"
+    }
 }
