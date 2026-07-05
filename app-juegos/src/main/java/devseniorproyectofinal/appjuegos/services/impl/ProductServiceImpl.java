@@ -34,6 +34,8 @@ public class ProductServiceImpl implements ProductService {
 
         var productDetails = entity.getProductDetails();
 
+        productDetails.setProduct(entity);
+
         entity.setTypeProduct(typeProduct);
         entity.setProductDetails(productDetails);
 
@@ -135,49 +137,25 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public Product updateProduct(Long id, ProductRequestDTO productRequestDTO) {
+    public ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO) {
 
-        // var entity = productRepository.findById(id)
-        // .orElseThrow(() -> new RuntimeException("Product not found for update"));
+        var entity = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found for update"));
 
-        // entity.setNameProduct(productRequestDTO.nameProduct());
-
-        // var typeProduct =
-        // typeProductRepository.findById(productRequestDTO.idTypeProduct())
-        // .orElseThrow(() -> new RuntimeException("Type Product not found for
-        // update"));
-
-        // entity.setTypeProduct(typeProduct);
-        // entity.setDescription(productRequestDTO.description());
-        // entity.setPrice(productRequestDTO.price());
-        // entity.setStock(productRequestDTO.stock());
-
-        // var entityUpdated = productRepository.save(entity);
-
-        // return entityUpdated;
-
-        return null;
-
-    }
-
-    @Override
-    public Product create2(ProductRequestDTO productRequestDTO) {
-
-        var entity = productMapper.toEntity(productRequestDTO);
+        entity.setNameProduct(productRequestDTO.nameProduct());
 
         var typeProduct = typeProductRepository.findById(productRequestDTO.idTypeProduct())
-                .orElseThrow(() -> new RuntimeException("Type Product not found"));
-
-        var productDetails = entity.getProductDetails();
-
-        productDetails.setProduct(entity);
-
+                .orElseThrow(() -> new RuntimeException("Type Product not found for update"));
+                
         entity.setTypeProduct(typeProduct);
-        entity.setProductDetails(productDetails);
+        entity.setStock(productRequestDTO.stock());
+        entity.getProductDetails().setDescription(productRequestDTO.productDetailsRequestDTO().description());
+        entity.getProductDetails().setPrice(productRequestDTO.productDetailsRequestDTO().price());
+        entity.getProductDetails().setReference(productRequestDTO.productDetailsRequestDTO().reference());
 
-        var entitySaved = productRepository.save(entity);
+        var entityUpdated = productRepository.save(entity);
 
-        return entitySaved;
+        return productMapper.toResponseDTO(entityUpdated);
 
     }
 

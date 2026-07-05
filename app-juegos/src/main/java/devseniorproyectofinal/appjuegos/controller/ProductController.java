@@ -66,7 +66,7 @@ public class ProductController {
         }
 
         return ResponseEntity.ok(products);
-        
+
     }
 
     // Metodo para la lectura de datos del product R -> Read for Price
@@ -74,7 +74,7 @@ public class ProductController {
     public ResponseEntity<List<ProductResponseDTO>> productReadByPrice(@PathVariable double price) {
 
         var products = productService.readProductByPrice(price);
-        
+
         if (products.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -88,7 +88,7 @@ public class ProductController {
     public ResponseEntity<List<ProductResponseDTO>> productReadByStock(@PathVariable int stock) {
 
         var products = productService.readProductByStock(stock);
-        
+
         if (products.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -105,16 +105,10 @@ public class ProductController {
 
     // Metodo para la actualizacion de un producto U -> Update
     @PutMapping("update/{id}")
-    public ResponseEntity<Product> productUpdate(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO productRequestDTO) {
+    public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO productRequestDTO) {
 
         return ResponseEntity.ok(productService.updateProduct(id, productRequestDTO));
-        
-    }
 
-    @PostMapping("/createtwo")
-    public ResponseEntity<Product> createProduct2(@Valid @RequestBody ProductRequestDTO productRequestDTO) {
-        Product createdProduct = productService.create2(productRequestDTO);
-        return ResponseEntity.ok(createdProduct);
     }
 
 }

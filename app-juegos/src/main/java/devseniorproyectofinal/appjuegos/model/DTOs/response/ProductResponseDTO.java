@@ -10,6 +10,8 @@ public record ProductResponseDTO(
 
     double price,
 
-    int stock
+    int stock,
+
+    String reference
     
 ) {}

@@ -34,7 +34,6 @@ public interface ProductService {
     Iterable<ProductResponseDTO> readAllProducts();
 
     // Metodo de Update
-    Product updateProduct(Long id, ProductRequestDTO productRequestDTO);
+    ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO);
 
-    public Product create2(ProductRequestDTO productRequestDTO);
 }
