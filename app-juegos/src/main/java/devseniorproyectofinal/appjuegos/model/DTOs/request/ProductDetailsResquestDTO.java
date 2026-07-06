@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Pattern;
 public record ProductDetailsResquestDTO(
 
     @NotBlank(message = "La descripción del producto es obligatoria")
-    @Pattern(regexp = "^[a-zA-Z1-9 ]{2,100}$")
+    @Pattern(regexp = "^[\\p{L}a-zA-Z1-9 ]{2,100}$")
     String description,
 
     @NotNull(message = "El precio del producto es obligatorio")
@@ -20,7 +20,7 @@ public record ProductDetailsResquestDTO(
     BigDecimal price,
 
     @NotBlank(message = "La referencia del producto es obligatoria")
-    @Pattern(regexp = "^[a-zA-Z1-9 ]{2,70}$")
+    @Pattern(regexp = "^[\\p{L}a-zA-Z1-9 ]{2,70}$")
     String reference
 
 ) {
