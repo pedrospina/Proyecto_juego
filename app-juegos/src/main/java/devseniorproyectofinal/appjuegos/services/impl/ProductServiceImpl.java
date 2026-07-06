@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import devseniorproyectofinal.appjuegos.mapper.ProductMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
-import devseniorproyectofinal.appjuegos.model.entity.Product;
 import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
 import devseniorproyectofinal.appjuegos.repository.TypeProductRepository;
@@ -95,7 +94,7 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public List<ProductResponseDTO> readProductByPrice(double price) {
 
-        var entities = productRepository.findByProductDetailsPrice(price);
+        var entities = productRepository.findByProductDetailsPriceGreaterThanEqual(price);
 
         if (entities.isEmpty()) {
             throw new RuntimeException("Product not found");
@@ -111,7 +110,7 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public List<ProductResponseDTO> readProductByStock(int stock) {
 
-        var entities = productRepository.findByStock(stock);
+        var entities = productRepository.findByStockGreater(stock);
 
         if (entities.isEmpty()) {
             throw new RuntimeException("Product not found");
@@ -127,7 +126,7 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public Iterable<ProductResponseDTO> readAllProducts() {
 
-        var entities = productRepository.findAll();
+        var entities = productRepository.findAllByOrderByStockAsc();
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -157,6 +156,12 @@ public class ProductServiceImpl implements ProductService {
 
         return productMapper.toResponseDTO(entityUpdated);
 
+    }
+
+    @Override
+    @Transactional
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
     }
 
 }

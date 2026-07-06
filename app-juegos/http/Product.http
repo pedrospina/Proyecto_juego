@@ -26,7 +26,7 @@ GET http://localhost:8080/api/products/view/name/containing/Computador
 GET http://localhost:8080/api/products/view/type/Hardware
 
 ###
-GET http://localhost:8080/api/products/view/price/4500000.09
+GET http://localhost:8080/api/products/view/price/4000000.09
 
 ###
 GET http://localhost:8080/api/products/view/stock/10
@@ -48,3 +48,6 @@ Content-Type: application/json
         "reference": "MSI-4070TS-V"
     }
 }
+
+###
+DELETE http://localhost:8080/api/products/delete/11

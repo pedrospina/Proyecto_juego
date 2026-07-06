@@ -3,6 +3,7 @@ package devseniorproyectofinal.appjuegos.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
-import devseniorproyectofinal.appjuegos.model.entity.Product;
 import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.validation.Valid;
@@ -109,6 +109,13 @@ public class ProductController {
 
         return ResponseEntity.ok(productService.updateProduct(id, productRequestDTO));
 
+    }
+
+    // Metodo para la eliminacion de un producto D -> Delete
+    @DeleteMapping("delete/{id}")
+    public ResponseEntity<Void> productDelete(@PathVariable Long id) {
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

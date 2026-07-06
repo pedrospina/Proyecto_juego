@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import devseniorproyectofinal.appjuegos.model.entity.Product;
@@ -11,7 +13,10 @@ import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    
+
+    // Buscar todos los productos
+    List<Product> findAllByOrderByStockAsc();
+
     // Buscar productos por ID
     Optional<Product> findByIdProduct(Long idProduct);
 
@@ -25,9 +30,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByTypeProductTypeProduct(TypeProductEnum typeProduct);
 
     // Buscar productos por precio
-    List<Product> findByProductDetailsPrice(double price);
+    List<Product> findByProductDetailsPriceGreaterThanEqual(double price);
 
     // Buscar productos por stock
-    List<Product> findByStock(int stock);
-    
+    @Query("SELECT p FROM Product p WHERE p.stock > :stock")
+    List<Product> findByStockGreater(@Param("stock") int stock);
+
 }

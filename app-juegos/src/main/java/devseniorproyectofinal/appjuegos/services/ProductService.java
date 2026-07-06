@@ -36,4 +36,6 @@ public interface ProductService {
     // Metodo de Update
     ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO);
 
+    void deleteProduct(Long id);
+
 }
