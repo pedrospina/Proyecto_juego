@@ -3,15 +3,15 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "Monitor ASUS ROG Swift",
-    "idTypeProduct": 2,
-    "stock": 14,
+    "nameProduct": "Licencia Windows 11 Pro OEM",
+    "idTypeProduct": 1,
+    "stock": 100,
     "productDetailsRequestDTO": {
-      "description": "Monitor Gamer 27 pulgadas QHD 240Hz",
-      "price": 2850000.50,
-      "reference": "ASUS-ROG-27Q"
+      "description": "Clave de activación digital Windows 11 Profesional 64 bits",
+      "price": 150000.00,
+      "reference": "MS-W11P-OEM"
     }
-  }
+}
 
 ###
 GET http://localhost:8080/api/products/view/2
