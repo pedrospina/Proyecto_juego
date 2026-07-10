@@ -3,13 +3,13 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "Licencia Windows 11 Pro OEM",
+    "nameProduct": "Licencia Windows 11 Home",
     "idTypeProduct": 1,
     "stock": 100,
     "productDetailsRequestDTO": {
-      "description": "Clave de activación digital Windows 11 Profesional 64 bits",
+      "description": "Clave de activación digital Windows 11 Home 32 bits",
       "price": 150000.00,
-      "reference": "MS-W11P-OEM"
+      "reference": "MS-W11H-OEM"
     }
 }
 
@@ -35,17 +35,17 @@ GET http://localhost:8080/api/products/view/stock/10
 GET http://localhost:8080/api/products/view/all
 
 ###
-PUT http://localhost:8080/api/products/update/8
+PUT http://localhost:8080/api/products/update/11
 Content-Type: application/json
 
 {
-    "nameProduct": "Tarjeta de Video MSI RTX 4070 Ti Super",
-    "idTypeProduct": 2,
-    "stock": 15,
-    "productDetailsRequestDTO":{
-        "description": "Tarjeta gráfica MSI Ventus 3X OC 16GB GDDR6X",
-        "price": 5000000.00,
-        "reference": "MSI-4070TS-V"
+    "nameProduct": "Licencia Windows 11 Home",
+    "idTypeProduct": 1,
+    "stock": 876,
+    "productDetailsRequestDTO": {
+      "description": "Clave de activación digital Windows 11 Home 32 bits",
+      "price": 110000.00,
+      "reference": "MS-W11H-OEM"
     }
 }
 
