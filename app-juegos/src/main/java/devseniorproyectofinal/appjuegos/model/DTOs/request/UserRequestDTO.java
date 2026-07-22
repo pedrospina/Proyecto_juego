@@ -20,6 +20,4 @@ public record UserRequestDTO(
     @NotNull(message = "Es obligatorio los detalles del usuario")
     UserDetailsRequestDTO userDetailsRequestDTO
 
-) {
-
-}
+) {}

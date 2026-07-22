@@ -17,12 +17,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@Entity
 @Getter
 @Setter
-@Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "users")
 public class User {
 
@@ -36,11 +36,12 @@ public class User {
     @Column(name = "password")
     private String password;
 
-    @ManyToOne(fetch = FetchType.EAGER) 
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_type_user")
     private TypeUser typeUser;
 
-    // Se una el mappedBy en lugar de joinColumn ya que es la entidad dependiente y no tiene FK
+    // Se usa mappedBy porque 'User' es la entidad principal en la relación bidireccional,
+    // delegando la Foreign Key (FK) a la tabla 'user_details' mediante @MapsId.
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private UserDetails userDetails;
 
