@@ -3,6 +3,7 @@ package devseniorproyectofinal.appjuegos.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,12 +14,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
+import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 import devseniorproyectofinal.appjuegos.services.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/api/users")
 public class UserController {
 
@@ -27,7 +32,7 @@ public class UserController {
 
     // Metodo para la creacion del usuario C -> Create
     @PostMapping("/register")
-    public ResponseEntity<UserResponseDTO> userCreate(@RequestBody UserRequestDTO userRequestDTO){
+    public ResponseEntity<UserResponseDTO> userCreate(@Valid @RequestBody UserRequestDTO userRequestDTO){
         return ResponseEntity.ok(userService.create(userRequestDTO));
     }
 
@@ -37,24 +42,76 @@ public class UserController {
         return ResponseEntity.ok(userService.readById(id));
     }
 
+    // Metodo para la lectura de todos los datos del usuario
+    @GetMapping("view/details/{id}")
+    public ResponseEntity<UserDetailsResponseDTO> userDetailsReadById(@PathVariable Long id){
+        return ResponseEntity.ok(userService.readUserDetailsById(id));
+    }
+
+    // Metodo para leer datos del user por el nombre
+    @GetMapping("view/username/{username}")
+    public ResponseEntity<UserResponseDTO> userReadByUserName(@PathVariable String username){
+        return ResponseEntity.ok(userService.readByUsername(username));
+    }
+
+    // Metodo para leer datos del user por el tipo de user    
+    @GetMapping("view/type/{type}")
+    public ResponseEntity<List<UserResponseDTO>> userReadByTypeUser(@PathVariable String type){
+        return ResponseEntity.ok(userService.readByTypeUser(TypeUserEnum.valueOf(type.toUpperCase())));
+    }
+
+    // Metodo para leer por name
+    @GetMapping("view/name/{name}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByName(@PathVariable String name){
+        return ResponseEntity.ok(userService.readByName(name));
+    }
+
+    // Metodo para leer por last name
+    @GetMapping("view/lastname/{lastName}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByLastName(@PathVariable String lastName){
+        return ResponseEntity.ok(userService.readByLastName(lastName));
+    }
+
+    // Metodo para leer por email
+    @GetMapping("view/email/{email}")
+    public ResponseEntity<UserDetailsResponseDTO> userReadByEmail(@PathVariable String email){
+        return ResponseEntity.ok(userService.readByEmail(email));
+    }
+
+    // Metodo para leer por city
+    @GetMapping("view/city/{city}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByCity(@PathVariable String city){
+        return ResponseEntity.ok(userService.readByCity(city));
+    }
+
+    // Metodo para leer por name que contiene
+    @GetMapping("view/name-containing/{name}")
+    public ResponseEntity<List<UserDetailsResponseDTO>> userReadByNameContaining(@PathVariable String name){
+        return ResponseEntity.ok(userService.readByNameContaining(name));
+    }
+
     // Metodo para la lectura de datos del User R -> ReadAll
-    @GetMapping("/view/users")
+    @GetMapping("view/users")
     public List<UserResponseDTO> userReadAll(){
         return userService.readAll();
     }
 
     // Metodo para la actualizar datos del User U -> Update
-
-    @PutMapping("/update/{id}")
-    public ResponseEntity<UserResponseDTO> userUpdate(@PathVariable Long id, @RequestBody UserRequestDTO userRequestDTO){
+    @PutMapping("update/{id}")
+    public ResponseEntity<UserDetailsResponseDTO> userUpdate(@Valid @PathVariable Long id, @Valid @RequestBody UserRequestDTO userRequestDTO){
         return ResponseEntity.ok(userService.update(id, userRequestDTO));
     }
 
     // Metodo para eliminar datos del User D -> Delete
-
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("delete/{id}")
     public ResponseEntity<Void> userDelete(@PathVariable Long id){
         userService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // Metodo para contar el numero de usuarios
+    @GetMapping("count")
+    public ResponseEntity<Long> countUsers() {
+        return ResponseEntity.ok(userService.countUsers());
     }
 }

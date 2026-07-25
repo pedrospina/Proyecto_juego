@@ -16,11 +16,6 @@ public record UserDetailsRequestDTO(
     @NotBlank(message = "Quamtity es obligatorio")
     @Pattern(regexp = "(0-100)")
     Long quamtity,
-
-    @NotBlank(message = "Number es obligatorio")
-    @Pattern(regexp = "^(10000 - 1000000)$")
-    Number unit_price
-
     
 ) {
 }
