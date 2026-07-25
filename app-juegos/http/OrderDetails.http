@@ -1,0 +1,32 @@
+###
+GET http://localhost:8080/api/orderdetails/view/1
+
+###
+GET http://localhost:8080/api/orderdetails/view/order
+
+###
+POST http://localhost:8080/api/orderdetails/register
+Content-Type: application/json
+
+{
+    "idOrder": 1,
+    "idProduct": 1,
+    "date": "20/06/2026",
+    "quamtity": 1,
+    "unitPrice": "90.000"
+}
+
+###
+PUT http://localhost:8080/api/orderdetails/update/2
+Content-Type: application/json
+
+{
+    "idOrder": 1,
+    "idProduct": 1,
+    "date": "20/06/2026",
+    "quamtity": 1,
+    "unitPrice": "100.000"
+}
+
+###
+DELETE http://localhost:8080/api/orderdetails/delete/3
