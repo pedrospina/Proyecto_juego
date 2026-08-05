@@ -97,6 +97,20 @@ public class ProductController {
 
     }
 
+    // Metodo para la lectura de datos del product R -> Read for Stock orden Ascendente
+    @GetMapping("view/stock/asc")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByStockAsc() {
+
+        var products = productService.readProductByStockAsc();
+
+        if (products.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(products);
+
+    }
+
     // Metodo para la lectura de todos los productos R -> Read All
     @GetMapping("view/all")
     public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll() {
@@ -105,7 +119,8 @@ public class ProductController {
 
     // Metodo para la actualizacion de un producto U -> Update
     @PutMapping("update/{id}")
-    public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO productRequestDTO) {
+    public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable Long id,
+            @Valid @RequestBody ProductRequestDTO productRequestDTO) {
 
         return ResponseEntity.ok(productService.updateProduct(id, productRequestDTO));
 

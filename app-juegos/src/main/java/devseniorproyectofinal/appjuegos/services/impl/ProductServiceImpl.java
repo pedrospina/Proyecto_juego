@@ -124,6 +124,18 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
+    public List<ProductResponseDTO> readProductByStockAsc() {
+        
+        var entities = productRepository.findAllByOrderByStockAsc();
+
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
+                
+    }
+
+    @Override
+    @Transactional
     public Iterable<ProductResponseDTO> readAllProducts() {
 
         var entities = productRepository.findAllByOrderByStockAsc();

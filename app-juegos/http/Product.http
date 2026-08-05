@@ -3,13 +3,13 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "Licencia Windows 11 Home",
+    "nameProduct": "Licencia McAfe 23 V",
     "idTypeProduct": 1,
-    "stock": 100,
+    "stock": 20,
     "productDetailsRequestDTO": {
-      "description": "Clave de activación digital Windows 11 Home 32 bits",
-      "price": 150000.00,
-      "reference": "MS-W11H-OEM"
+      "description": "Clave de activación digital McAfe 23V",
+      "price": 40000,
+      "reference": "MC-23V"
     }
 }
 
@@ -30,6 +30,9 @@ GET http://localhost:8080/api/products/view/price/4000000.09
 
 ###
 GET http://localhost:8080/api/products/view/stock/10
+
+###
+GET http://localhost:8080/api/products/view/stock/asc
 
 ###
 GET http://localhost:8080/api/products/view/all

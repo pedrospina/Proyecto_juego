@@ -29,6 +29,9 @@ public interface ProductService {
     // Metodo de Read for stock
     List<ProductResponseDTO> readProductByStock(int stock);
 
+    // Metodo de Read All for products
+    List<ProductResponseDTO> readProductByStockAsc();
+
     // Metodo de Read All
     Iterable<ProductResponseDTO> readAllProducts();
 
